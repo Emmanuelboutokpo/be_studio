@@ -1,24 +1,30 @@
+import type { LucideIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Card, CardContent } from "./ui/card";
+
 interface ExpertiseCardProps {
-  icon: string; // Material Symbols icon name
+  Icon: LucideIcon;
   title: string;
   description: string;
 }
 
-export default function ExpertiseCard({ icon, title, description }: ExpertiseCardProps) {
+export default function ExpertiseCard({ Icon, title, description }: ExpertiseCardProps) {
   return (
-    <div className="flex-shrink-0 w-80 group bg-[#121212] p-8 border border-white/5 hover:border-primary/50 transition-all duration-300 expertise-card hover:-translate-y-2">
-      <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-primary/10 border border-primary/20 mb-8 icon-box transition-all duration-300">
-        <span className="material-symbols-outlined text-primary text-2xl">{icon}</span>
-      </div>
-      <h3 className="font-playfair text-headline-sm text-white mb-4">{title}</h3>
-      <p className="text-body-md text-surface-variant/70 mb-6">{description}</p>
-      <a
-        href="#"
-        className="text-label-md text-primary hover:text-white transition-colors flex items-center gap-2"
-      >
-        EN SAVOIR PLUS
-        <span className="material-symbols-outlined">arrow_forward</span>
-      </a>
-    </div>
+    <Card className="border-white/10 bg-black/60 transition-transform duration-300 hover:-translate-y-1">
+      <CardContent className="p-3">
+        <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+          <Icon className="h-6 w-6" />
+        </div>
+        <h3 className="font-playfair text-headline-sm text-white mb-3">{title}</h3>
+        <p className="text-body-md text-white/70 leading-7 mb-6">{description}</p>
+        {/* <a
+          href="#"
+          className="inline-flex items-center gap-2 text-label-md text-primary transition-colors hover:text-white"
+        >
+          EN SAVOIR PLUS
+          <ArrowRight className="h-4 w-4" />
+        </a> */}
+      </CardContent>
+    </Card>
   );
 }

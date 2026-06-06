@@ -1,88 +1,92 @@
 "use client";
 
-import { useRef } from "react";
 import ExpertiseCard from "./ExpertiseCard";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "./ui/carousel";
+import Autoplay from "embla-carousel-autoplay"
+
+import {
+  Megaphone,
+  Airplay,
+  Video,
+  Film,
+  CalendarCheck,
+  ShoppingBag,
+} from "lucide-react";
 
 const expertiseData = [
   {
-    icon: "photo_camera",
-    title: "Shooting Studio & Mode",
+    Icon: Megaphone,
+    title: "Spot publicitaire",
     description:
-      "Portraits artistiques, lookbooks de marques de mode africaines, éditoriaux haut de gamme.",
+      "Production de films publicitaires premium pour valoriser votre marque.",
   },
   {
-    icon: "videocam",
-    title: "Production Vidéographie",
+    Icon: Airplay,
+    title: "Vues aériennes",
     description:
-      "Films de marque publicitaires, teasers d'événements, clips, documentaires d'art.",
+      "Images et vidéos drone professionnelles pour capturer des perspectives inédites.",
   },
   {
-    icon: "groups",
-    title: "Événementiel de Prestige",
+    Icon: Video,
+    title: "Clips vidéo",
     description:
-      "Mariages de luxe, galas corporatifs, lancements et festivals culturels d'Afrique.",
+      "Réalisation de clips créatifs pour artistes, marques et campagnes digitales.",
   },
   {
-    icon: "layers",
-    title: "Post-Prod & Retouche",
+    Icon: Film,
+    title: "Documentaires",
     description:
-      "Sublimation d'images (détourage, étalonnage de couleurs, lissage cutané haut de gamme).",
+      "Récits visuels authentiques et immersifs pour projets de marque ou culturels.",
+  },
+  {
+    Icon: CalendarCheck,
+    title: "Reportages événements",
+    description:
+      "Couverture haut de gamme pour mariages, anniversaires et dotes.",
+  },
+  {
+    Icon: ShoppingBag,
+    title: "Location & vente",
+    description:
+      "Matériel audiovisuel professionnel disponible pour tournages et productions.",
   },
 ];
 
 export default function ExpertiseSection() {
-  const carouselRef = useRef<HTMLDivElement>(null);
-
-  const scroll = (direction: "left" | "right") => {
-    if (carouselRef.current) {
-      const scrollAmount = direction === "left" ? -320 : 320;
-      carouselRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
-    }
-  };
-
   return (
-    <section className="py-[120px] overflow-hidden reveal">
-      {/* Header */}
-      <div className="flex justify-between items-end px-[20px] md:px-[64px] max-w-[1440px] mx-auto mb-16">
-        <div>
-          <span className="text-label-md text-primary">NOTRE EXPERTISE</span>
-          <h2 className="font-playfair text-headline-lg text-on-surface">
-            Nos Domaines
-          </h2>
-        </div>
-        <div className="flex gap-3">
-          <button
-            onClick={() => scroll("left")}
-            className="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:border-primary hover:text-primary transition-colors"
-            aria-label="Scroll left"
-          >
-            <span className="material-symbols-outlined">chevron_left</span>
-          </button>
-          <button
-            onClick={() => scroll("right")}
-            className="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:border-primary hover:text-primary transition-colors"
-            aria-label="Scroll right"
-          >
-            <span className="material-symbols-outlined">chevron_right</span>
-          </button>
-        </div>
+  <section id="services" className="py-section-gap bg-surface px-[20px] md:px-[64px]">
+      <div className="max-w-360 mx-auto mb-14 text-center">
+        <span className="text-label-md text-primary">NOS SERVICES</span>
+        <h2 className="font-playfair text-headline-lg text-on-surface mt-4">
+          Une offre complète pour vos contenus visuels
+        </h2>
       </div>
 
-      {/* Carousel */}
-      <div
-        id="expertise-carousel"
-        ref={carouselRef}
-        className="flex gap-[24px] px-[20px] md:px-[64px] overflow-x-auto no-scrollbar pb-8 expertise-carousel-container"
-      >
-        {expertiseData.map((item) => (
-          <ExpertiseCard
-            key={item.title}
-            icon={item.icon}
-            title={item.title}
-            description={item.description}
-          />
-        ))}
-      </div>
+      <Carousel 
+       plugins={[
+        Autoplay({
+          delay: 5000,
+        }),
+      ]}
+       className="max-w-360 mx-auto">
+        <CarouselContent>
+          {expertiseData.map((item) => (
+            <CarouselItem key={item.title} className="md:basis-1/2 lg:basis-1/3">
+              <ExpertiseCard
+                Icon={item.Icon}
+                title={item.title}
+                description={item.description}
+              />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </Carousel>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { Button } from './ui/button';
 
 export default function HeroSection() {
   const staggerRef = useRef<HTMLDivElement>(null);
@@ -12,8 +13,12 @@ export default function HeroSection() {
     return () => clearTimeout(timer);
   }, []);
 
+  const scrollToSection = (sectionId: string) => {
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
       {/* Background image with ken-burns animation */}
       <img
         src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq9HeofKrSputPRGZ95nYHlmZZsH0EmYLSVO5KCaomGqhKn9Gs0mNDr9YKNZo_gQtFOEhc6vLn-KfFeuBiqw_GpMTwUY0jt9YW4XJlqW4yxBpVdnd8YXlUISWwmAx5dyG5GKs04OBDOvR-ogN2gWtYdWzoPlvjZr5HqBHJwFNHHrDdVrZJDPT5brXmSlSVK02vghFJsTqJeWiI9XVnEsqlJjGzd9L4Bx4wYkhezJcA_lrOkADxAHdczqNQw9s3RY4NgkKunfEt6Ew"
@@ -38,25 +43,18 @@ export default function HeroSection() {
 
         {/* Paragraph */}
         <p className="stagger-item text-body-lg text-white/90 max-w-2xl mx-auto mb-10">
-          Be.Media HOUSE est une agence créative spécialisée dans la photographie de prestige, la
-          production vidéo cinéma et la création de contenu visuel. Basés à Lagos, Abidjan et Dakar,
-          nous révélons la beauté et le dynamisme de l&apos;Afrique.
+          Be.Media HOUSE crée des contenus visuels sur mesure : spots publicitaires, clips, documentaires,
+          reportages événements, vlogs et productions TikTok, avec location et vente de matériel audiovisuel.
         </p>
 
         {/* CTA Buttons */}
         <div className="stagger-item flex flex-col sm:flex-row items-center justify-center gap-6">
-          <a
-            href="#portfolio"
-            className="bg-primary text-white px-10 py-4 text-label-md uppercase shadow-lg transition-colors"
-          >
-            DÉCOUVRIR LE PORTFOLIO
-          </a>
-          <a
-            href="#booking"
-            className="border border-white text-white px-10 py-4 text-label-md uppercase transition-colors hover:bg-white hover:text-on-surface"
-          >
-            RÉSERVER UN SHOOTING
-          </a>
+          <Button type="button" onClick={() => scrollToSection('services')}>
+            NOS SERVICES
+          </Button>
+          <Button type="button" variant="secondary" onClick={() => scrollToSection('contact')}>
+            NOUS CONTACTER
+          </Button>
         </div>
       </div>
     </section>

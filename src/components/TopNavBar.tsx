@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 const navLinks = [
   { label: "Accueil", href: "#", active: true },
   { label: "Services", href: "#services", active: false },
+  { label: "Galerie", href: "#gallery", active: false },
   { label: "À Propos", href: "#about", active: false },
   { label: "Contact", href: "#contact", active: false },
 ];
@@ -41,7 +42,7 @@ export default function TopNavBar() {
         }`}
       >
         <div
-          className={`flex justify-between items-center px-[20px] md:px-[64px] max-w-[1440px] mx-auto transition-all duration-300 ${
+          className={`flex justify-between items-center px-[20px] md:px-[64px] max-w-360 mx-auto transition-all duration-300 ${
             scrolled ? "py-2" : "py-4"
           }`}
         >
@@ -50,11 +51,9 @@ export default function TopNavBar() {
             <img
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8XV0Esw6Ab9KkjDtFji7S1GMgkcruyjlnkGgth97Bic4lk7cOdYHlOS8qMuVFda34eaxGj7hh2-Ar4R5Rti7BdHwj1aXiwWcbAmokyyrvPBCK7LuqNU-HIG9MVFhNPqKbYFS-2OX4OMV_hP45E69qgXybnAQ57OOnmV7AiBuNlV3JTtEQ53Ano_HQnJsfWARMuVoKxK5fUAf9fyBBJePvrhHnu4PYpaSW891z8b3x7RCxRN_hHrH3-9Oo4Kii6CSZb28u9tsylHU"
               alt="Be.Media HOUSE Logo"
-              className="h-8 w-8 rounded-full object-cover"
+              className="h-8 w-32
+               rounded-full object-cover"
             />
-            <span className="text-label-md font-bold text-on-surface">
-              Be.Media HOUSE
-            </span>
           </a>
 
           {/* Desktop Nav Links */}
@@ -72,17 +71,12 @@ export default function TopNavBar() {
                 {link.label}
               </a>
             ))}
-            <a
-              href="#book"
-              className="bg-primary text-white px-6 py-2 text-label-md uppercase hover:opacity-90 active:scale-95 transition-all"
-            >
-              Book a Session
-            </a>
+      
           </div>
 
           {/* Hamburger Button (Mobile) */}
           <button
-            className={`md:hidden flex flex-col justify-center items-center gap-[5px] w-10 h-10 ${
+            className={`md:hidden flex flex-col justify-center items-center gap-1.5 w-10 h-10 ${
               mobileMenuOpen ? "hamburger-open" : ""
             }`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -90,7 +84,7 @@ export default function TopNavBar() {
             aria-expanded={mobileMenuOpen}
           >
             <span
-              className="block w-[24px] h-[2px] bg-on-surface transition-all duration-300 origin-center"
+              className="block w-[24px] h-0.5 bg-on-surface transition-all duration-300 origin-center"
               style={
                 mobileMenuOpen
                   ? { transform: "translateY(7px) rotate(45deg)" }
@@ -98,11 +92,11 @@ export default function TopNavBar() {
               }
             />
             <span
-              className="block w-[24px] h-[2px] bg-on-surface transition-all duration-300"
+              className="block w-[24px] h-0.5 bg-on-surface transition-all duration-300"
               style={mobileMenuOpen ? { opacity: 0 } : {}}
             />
             <span
-              className="block w-[24px] h-[2px] bg-on-surface transition-all duration-300 origin-center"
+              className="block w-[24px] h-0.5 bg-on-surface transition-all duration-300 origin-center"
               style={
                 mobileMenuOpen
                   ? { transform: "translateY(-7px) rotate(-45deg)" }
@@ -142,13 +136,7 @@ export default function TopNavBar() {
               {link.label}
             </a>
           ))}
-          <a
-            href="#book"
-            onClick={() => setMobileMenuOpen(false)}
-            className="bg-primary text-white px-6 py-2 text-label-md uppercase hover:opacity-90 active:scale-95 transition-all text-center mt-4"
-          >
-            Book a Session
-          </a>
+          
         </div>
       </div>
     </>
